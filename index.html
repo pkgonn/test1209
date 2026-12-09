@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A현장 TBM 안전점검 체크리스트</title>
+<style>
+  body { font-family: "Malgun Gothic", sans-serif; background: #f4f5f7; margin: 0; padding: 16px; }
+  .card { max-width: 480px; margin: 0 auto; background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+  h1 { font-size: 20px; margin: 0 0 4px; color: #e8610a; }
+  .sub { color: #666; font-size: 14px; margin-bottom: 20px; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { margin-bottom: 10px; }
+  label { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; font-size: 16px; }
+  input { width: 22px; height: 22px; accent-color: #e8610a; }
+  li.done label { background: #fff3ea; border-color: #e8610a; color: #999; text-decoration: line-through; }
+  .badge { margin-left: auto; font-size: 13px; color: #e8610a; font-weight: bold; text-decoration: none; display: none; }
+  li.done .badge { display: inline; }
+  .summary { margin-top: 20px; text-align: center; font-size: 18px; font-weight: bold; }
+  .summary.all { color: #1a8f3c; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>A현장 작업 전 안전점검 (TBM)</h1>
+  <div class="sub">항목을 확인하고 체크해 주세요.</div>
+  <ul id="list">
+    <li><label><input type="checkbox"> 보호구 착용 확인 <span class="badge">✔ 완료</span></label></li>
+    <li><label><input type="checkbox"> 작업구간 위험요인 공유 <span class="badge">✔ 완료</span></label></li>
+    <li><label><input type="checkbox"> 고소작업 안전대 체결 확인 <span class="badge">✔ 완료</span></label></li>
+    <li><label><input type="checkbox"> 장비 신호수 배치 확인 <span class="badge">✔ 완료</span></label></li>
+    <li><label><input type="checkbox"> 비상연락망 확인 <span class="badge">✔ 완료</span></label></li>
+  </ul>
+  <div class="summary" id="summary"></div>
+</div>
+<script>
+  const boxes = document.querySelectorAll('#list input');
+  const summary = document.getElementById('summary');
+  function update() {
+    let n = 0;
+    boxes.forEach(b => {
+      b.closest('li').classList.toggle('done', b.checked);
+      if (b.checked) n++;
+    });
+    summary.textContent = `완료 ${n} / ${boxes.length}` + (n === boxes.length ? ' - 모든 점검 완료!' : '');
+    summary.classList.toggle('all', n === boxes.length);
+  }
+  boxes.forEach(b => b.addEventListener('change', update));
+  update();
+</script>
+</body>
+</html>
